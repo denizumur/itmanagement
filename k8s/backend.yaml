@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: inventory-backend
+  template:
+    metadata:
+      labels:
+        app: inventory-backend
+    spec:
+      containers:
+        - name: django
+          image: inventory-backend:baseline
+          imagePullPolicy: IfNotPresent
+          args: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: inventory-db
+            - secretRef:
+                name: inventory-django
+          env:
+            - name: POSTGRES_HOST
+              value: db
+            - name: POSTGRES_PORT
+              value: "5432"
+            - name: REDIS_URL
+              value: redis://redis:6379/0
+            - name: DJANGO_ALLOWED_HOSTS
+              value: "127.0.0.1,localhost"
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector:
+    app: inventory-backend
+  ports:
+    - port: 8000
+      targetPort: http
