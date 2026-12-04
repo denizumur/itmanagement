@@ -1,4 +1,4 @@
-\# Yerel Kubernetes kurulumu
+# Yerel Kubernetes kurulumu
 
 
 
@@ -6,7 +6,7 @@ Gerekenler: Docker Desktop (Linux motoru), kind ve kubectl. Komutları Windows C
 
 
 
-\## 1. İmajı hazırla ve kümeyi oluştur
+## 1. İmajı hazırla ve kümeyi oluştur
 
 
 
@@ -30,7 +30,7 @@ Düğüm `Ready` olmalı. `kind load` yerel imajı küme düğümüne aktarır. 
 
 
 
-\## 2. Secret’ları oluştur
+## 2. Secret’ları oluştur
 
 
 
@@ -48,7 +48,7 @@ powershell -NoProfile -Command "$key = \[guid]::NewGuid().ToString('N') + \[guid
 
 
 
-\## 3. Servisleri dağıt
+## 3. Servisleri dağıt
 
 
 
@@ -80,7 +80,7 @@ kubectl --context kind-inventory-demo -n inventory logs deployment/backend --tai
 
 
 
-\## 4. HTTP ile doğrula
+## 4. HTTP ile doğrula
 
 
 
@@ -112,7 +112,7 @@ Bu lab Django geliştirme sunucusunu ve yerel kind depolamasını kullanır.
 
 
 
-\## Sorun olduğunda
+## Sorun olduğunda
 
 
 
