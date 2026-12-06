@@ -4,7 +4,7 @@ on:
   pull_request:
     branches:
       - main
-    push:
+  push:
     branches:
       - main
       - devops/local-baseline
@@ -115,7 +115,6 @@ jobs:
 
       - name: Build frontend
         run: npm run build
-
 
   backend-image:
     name: Build backend image
